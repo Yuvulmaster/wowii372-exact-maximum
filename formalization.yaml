@@ -11,6 +11,7 @@ project:
     every admissible pair.
   authors:
     - OpenAI Codex (AI mathematical and Lean development)
+    - Yuvulmaster
   license: Apache-2.0
   responsible_maintainers:
     - Yuvulmaster
