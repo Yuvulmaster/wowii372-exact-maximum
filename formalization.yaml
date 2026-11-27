@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Maximum vertex cover size with fixed path cover and total domination numbers
+  description: >-
+    For each pair of integers p and g at least two, the greatest possible
+    vertex cover number of a finite tree with path cover number p and total
+    domination number g is g + min(p - 2, floor(g/2) - 1). The proof combines
+    two upper bounds and constructs a tree attaining their minimum for
+    every admissible pair.
+  authors:
+    - OpenAI Codex (AI mathematical and Lean development)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Yuvulmaster
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C05", "05C69"]
+
+sources:
+  - title: "Maximum vertex cover size for prescribed domination and path cover numbers"
+    type: original-proof
+    relationship: other
+    location: "README.md"
+    note: "The exact two-parameter result is presented and proved in this repository."
+  - title: "Written on the Wall II, Conjecture 372"
+    type: web post
+    location: https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture372.conjecture372
+    relationship: background
+    note: "The motivating conjecture is a weaker inequality for the same invariants."
+
+related_formalizations:
+  - id: https://github.com/josh-hurst/wowii372-additive-lean/tree/d2d3c279d09e2e829dca56b8350856ea25a9f254
+    relationship: builds-on
+    note: "Reuses Josh Hurst's additive upper bound and path cover infrastructure (Palomar PALOMAR-2026-11-26-000034 v1)."
+  - id: https://github.com/8xp4jtb47i5h/wowii372-lean/tree/46be78f7ae571240a2cb9ae7f0408c0f8642f8c5
+    relationship: adapts
+    note: "Adapts the upper bound 2τ + 2 ≤ 3γₜ (Palomar PALOMAR-2026-11-26-000021 v1)."
+
+status:
+  scope: >-
+    The formalization proves both existence of a maximizing finite tree and
+    the upper bound for every eligible finite tree. It covers p ≥ 2 and
+    g ≥ 2 with singleton paths allowed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: "Lean, Mathlib, Lake, Python and standard Lean tactics"
+      prompting_notes: "The user requested a stronger result from a Left to Solve problem and asked to formalize and publish it."
+  spend_usd: "not tracked"
+  notes: "Codex developed the proof and Lean code. Yuvulmaster directed the project and maintains the public repository."
+
+fidelity:
+  divergences: "None known between the exact theorem described in the README and the statement in Challenge.lean."
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "Lean kernel checked. Python independently computes the three invariants for small examples. Independent human mathematical review has not been reported."
+
+alignment:
+  namespace: WOWII372Exact
+  statements:
+    - source: "README.md, displayed theorem"
+      lean: WOWII372Exact.exactMaximum
+      module: Solution
+      status: proved
+      note: "IsGreatest expresses both attainment and the claimed upper bound."
+
+acknowledgements: "Thanks to Josh Hurst, 8xp4jtb47i5h, the Formal Conjectures authors, Mathlib contributors, and the Written on the Wall II and Left to Solve projects."

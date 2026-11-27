@@ -25,7 +25,7 @@ Since $s\ge2$, the additive bound implies $\tau(T)\le s+p-2\le s(p-1)$, the ineq
 
 For the prescribed $p,g$, set $d=\min\{p-2,\lfloor g/2\rfloor-1\}$, $r=d+2$, and write $g-2(r-1)=2q+\epsilon$ with $\epsilon\in\{0,1\}$. Take a chain of $r$ disjoint paths. The first has $3+4q+\epsilon$ vertices, the last has three, and every intermediate path has six. Number vertices from one on each path. Join position 2 of the first path to position 2 of the next. From each intermediate path, join position 5 to position 2 of the next. Add $p-r$ new leaves at position 2 of the first path.
 
-- **Path cover.** Deleting the $r-1$ joining edges and the $p-r$ new leaf edges leaves $p$ paths. The total degree excess $\sum_v\max(\deg(v)-2,0)$ is $2(r-1)+(p-r)$. A deletion can reduce this excess by two only at a joining edge, and there are $r-1$ such edges. Reaching maximum degree two therefore takes at least $p-1$ deletions. In a tree, deleting $p-1$ edges leaves $p$ components, so the minimum path cover has exactly $p$ paths.
+- **Path cover.** Deleting the joining and extra leaf edges leaves $p$ paths. In any path cover, each first or intermediate path's exit vertex can use at most two of its incident edges. The first exit has degree $3+(p-r)$ and each of the $r-2$ intermediate exits has degree three. No edge joins two exit vertices, so their incident edges count at least $(p-r)+1+(r-2)=p-1$ distinct deletions. Deleting $p-1$ edges of a tree leaves $p$ components, so the minimum path cover has exactly $p$ paths.
 - **Vertex cover.** The even positions on the original $r$ paths cover every edge, including the joining and new leaf edges. Pairing positions $(1,2),(3,4),\ldots$ along each path gives an equally large matching, so the cover is minimum. Its size is $3r-4+2q+\epsilon=g+d$.
 - **Total domination.** Select positions 2 and 5 in each intermediate path and position 2 in the last path. In the first path when $\epsilon=0$, select position 2 and positions $4j+1,4j+2$ for $1\le j\le q$. When $\epsilon=1$, select positions $4j+2,4j+3$ for $0\le j\le q$. Their path-neighbours cover the first path except possibly position 2. The joining edges cover that position and the selected positions of the other paths. The new leaves are adjacent to the selected position 2 of the first path. The set has size $g$ and totally dominates the tree. If the tree had total domination number $s<g$, the two upper bounds would give $\tau(T)\le s+\min\{p-2,\lfloor s/2\rfloor-1\}<g+d$, contrary to the computed cover number.
 
@@ -33,4 +33,17 @@ For example, $(p,g)=(5,6)$ gives a 19-vertex tree with $\tau=8$. The [companion 
 
 ## Verification and provenance
 
-OpenAI Codex developed the two-parameter construction, written proof, and Python verifier at the repository maintainer's request. The general theorem is currently a written proof. The Python verifier checks instances and can be run with `python3 WOWII372-verify.py`; it was run for all 3,481 pairs with both parameters from 2 through 60. Lean formalization of this exact theorem is in progress.
+OpenAI Codex developed the two-parameter construction and wrote the proof, Lean formalization, and Python verifier at the repository maintainer's request. The Lean proof reuses Josh Hurst's checked additive bound and adapts the earlier Lean proof of the three-halves bound credited above. Independent human mathematical review has yet to be reported.
+
+## Verification
+
+Run these commands from the repository root with the pinned Lean toolchain:
+
+```sh
+lake exe cache get Solution.lean Challenge.lean
+lake build +Solution +Challenge
+```
+
+[Solution.lean](Solution.lean) proves `WOWII372Exact.exactMaximum`. The reported axiom dependencies are `propext`, `Classical.choice`, and `Quot.sound`. [Challenge.lean](Challenge.lean) states the theorem and supplies the intentional proof hole for Comparator.
+
+Run `python3 WOWII372-verify.py` to compute all three invariants for small constructions using dynamic programming. The verifier was run for all 3,481 pairs with both parameters from 2 through 60.
